@@ -1,0 +1,81 @@
+{
+  "features": [
+    {
+      "name": "mean_radius",
+      "type": "float",
+      "min": 6.981,
+      "max": 28.11,
+      "mean": 14.067213
+    },
+    {
+      "name": "mean_texture",
+      "type": "float",
+      "min": 9.71,
+      "max": 39.28,
+      "mean": 19.247363
+    },
+    {
+      "name": "mean_perimeter",
+      "type": "float",
+      "min": 43.79,
+      "max": 188.5,
+      "mean": 91.557407
+    },
+    {
+      "name": "mean_area",
+      "type": "float",
+      "min": 143.5,
+      "max": 2499.0,
+      "mean": 648.541099
+    },
+    {
+      "name": "mean_smoothness",
+      "type": "float",
+      "min": 0.06251,
+      "max": 0.1447,
+      "mean": 0.096167
+    },
+    {
+      "name": "mean_compactness",
+      "type": "float",
+      "min": 0.01938,
+      "max": 0.3454,
+      "mean": 0.103869
+    },
+    {
+      "name": "mean_concavity",
+      "type": "float",
+      "min": 0.0,
+      "max": 0.4268,
+      "mean": 0.089193
+    },
+    {
+      "name": "mean_concave_points",
+      "type": "float",
+      "min": 0.0,
+      "max": 0.2012,
+      "mean": 0.048344
+    },
+    {
+      "name": "mean_symmetry",
+      "type": "float",
+      "min": 0.106,
+      "max": 0.304,
+      "mean": 0.180618
+    },
+    {
+      "name": "mean_fractal_dimension",
+      "type": "float",
+      "min": 0.04996,
+      "max": 0.09744,
+      "mean": 0.06282
+    }
+  ],
+  "target": {
+    "name": "target",
+    "classes": {
+      "0": "malignant",
+      "1": "benign"
+    }
+  }
+}
