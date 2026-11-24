@@ -2,3 +2,16 @@
 __pycache__/
 *.pyc
 mlruns/
+
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+
+
+.pytest_cache/
+
+.vscode/
+
+.env
