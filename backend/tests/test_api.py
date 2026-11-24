@@ -1,4 +1,5 @@
 import pytest
+import json
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -116,3 +117,63 @@ def test_invalid_data_type(client, valid_payload):
     response = client.post("/predict", json=valid_payload)
 
     assert response.status_code == 422
+
+
+# Test 13: Health check when model is not loaded
+def test_health_model_not_loaded(client):
+    original_model = app.state.model
+
+    try:
+        app.state.model = None
+        response = client.get("/health")
+
+        assert response.status_code == 503
+        assert response.json()["detail"] == "Model is not loaded"
+    finally:
+        app.state.model = original_model
+
+
+# Test 14: Prediction when model is not loaded
+def test_predict_model_not_loaded(client, valid_payload):
+    original_model = app.state.model
+
+    try:
+        app.state.model = None
+        response = client.post("/predict", json=valid_payload)
+
+        assert response.status_code == 503
+        assert response.json()["detail"] == "Model is not loaded"
+    finally:
+        app.state.model = original_model
+
+
+# Test 15: Prediction failure
+def test_prediction_failure(client, valid_payload, monkeypatch):
+    def mock_predict(model, data):
+        raise RuntimeError("Simulated prediction error")
+
+    monkeypatch.setattr("app.main.predict", mock_predict)
+
+    response = client.post("/predict", json=valid_payload)
+
+    assert response.status_code == 500
+    assert response.json()["detail"] == "Prediction failed"
+
+
+
+# Test 16: Reject non-finite values
+@pytest.mark.parametrize(
+    "invalid_value",
+    ["NaN", "Infinity", "-Infinity"]
+)
+def test_reject_non_finite_values(client, valid_payload, invalid_value):
+    valid_payload["mean_radius"] = invalid_value
+
+    response = client.post(
+        "/predict",
+        content=json.dumps(valid_payload),
+        headers={"Content-Type": "application/json"},
+    )
+
+    assert response.status_code == 422
+

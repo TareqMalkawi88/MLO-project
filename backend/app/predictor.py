@@ -1,3 +1,4 @@
+
 import pandas as pd
 
 from app.schemas import PredictionRequest, PredictionResponse
@@ -25,24 +26,34 @@ CLASS_NAMES = {
 def predict(model, request: PredictionRequest) -> PredictionResponse:
     """Generate a prediction using the trained ML pipeline."""
 
-    if not hasattr(model, "predict_proba"):
+    if not callable(getattr(model, "predict", None)):
+        raise RuntimeError("Model does not support predictions")
+
+    if not callable(getattr(model, "predict_proba", None)):
         raise RuntimeError("Model does not support probability predictions")
 
-    # Convert request into an ordered DataFrame
     input_data = pd.DataFrame(
         [request.model_dump()],
         columns=FEATURES
     )
 
-    # Generate prediction
     prediction = int(model.predict(input_data)[0])
 
-    # Generate class probabilities
     raw_probabilities = model.predict_proba(input_data)[0]
+    model_classes = model.classes_
+
+    if len(model_classes) != len(raw_probabilities):
+        raise RuntimeError("Mismatch between model classes and probabilities")
+
+    if prediction not in CLASS_NAMES:
+        raise RuntimeError(f"Unknown prediction class: {prediction}")
+
+    if any(int(class_id) not in CLASS_NAMES for class_id in model_classes):
+        raise RuntimeError("Model contains unknown classes")
 
     probabilities = {
         CLASS_NAMES[int(class_id)]: float(probability)
-        for class_id, probability in zip(model.classes_, raw_probabilities)
+        for class_id, probability in zip(model_classes, raw_probabilities)
     }
 
     return PredictionResponse(

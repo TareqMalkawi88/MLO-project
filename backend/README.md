@@ -1,13 +1,10 @@
-
 # ML Prediction API
 
 ## Overview
 
-A REST API built with FastAPI to serve a trained
-Machine Learning model for Breast Cancer Classification.
+A REST API built with FastAPI to serve a trained Machine Learning model for Breast Cancer Classification.
 
-The API loads the trained Scikit-learn Pipeline
-and provides prediction results through HTTP requests.
+The API loads the trained Scikit-learn Pipeline and provides prediction results through HTTP requests.
 
 ## Technologies
 
@@ -22,32 +19,58 @@ and provides prediction results through HTTP requests.
 
 ## Project Structure
 
-backend/
-├── app/
-│   ├── main.py
-│   ├── model_loader.py
-│   ├── predictor.py
-│   └── schemas.py
-├── tests/
-│   └── test_api.py
-├── requirements.txt
-└── README.md
+```text
+MLO-project/
+├── ml/
+│   └── artifacts/
+│       └── model.joblib
+│
+└── backend/
+    ├── app/
+    │   ├── __init__.py
+    │   ├── main.py
+    │   ├── model_loader.py
+    │   ├── predictor.py
+    │   └── schemas.py
+    │
+    ├── tests/
+    │   ├── test_api.py
+    │   └── test_model_loader.py
+    │
+    ├── requirements.txt
+    └── README.md
+```
 
 ## Installation
 
-Create a virtual environment:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/TareqMalkawi88/MLO-project.git
+cd MLO-project
+```
+
+### 2. Navigate to the Backend Directory
+
+```bash
+cd backend
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate on Windows:
+### 4. Activate the Virtual Environment
+
+On Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -55,83 +78,34 @@ pip install -r requirements.txt
 
 ## Model Requirement
 
-The trained model must exist at:
+The trained model must exist at the following location:
 
-../ml/artifacts/model.joblib
+```text
+ml/artifacts/model.joblib
+```
 
-The model is loaded automatically when the API starts.
+The model is a trained Scikit-learn Pipeline.
+
+It is loaded automatically when the API starts.
+
+Make sure the model artifact is available before starting the backend.
 
 ## Run the API
 
-From the backend directory:
+From the `backend` directory, run:
 
 ```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-API documentation:
+The API will be available at:
 
-http://127.0.0.1:8000/docs
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | / | API information |
-| GET | /health | Health check |
-| POST | /predict | Generate prediction |
-
-## Prediction Request
-
-POST /predict
-
-Example:
-
-```json
-{
-  "mean_radius": 14.5,
-  "mean_texture": 20.2,
-  "mean_perimeter": 95.3,
-  "mean_area": 650.0,
-  "mean_smoothness": 0.1,
-  "mean_compactness": 0.12,
-  "mean_concavity": 0.08,
-  "mean_concave_points": 0.04,
-  "mean_symmetry": 0.18,
-  "mean_fractal_dimension": 0.06
-}
+```text
+http://127.0.0.1:8000
 ```
 
-## Prediction Response
+### API Documentation
 
-The API returns:
+FastAPI provides interactive API documentation through Swagger UI:
 
-- prediction: 0 or 1
-- class_name: malignant or benign
-- probabilities: probabilities for both classes
-
-## Run Tests
-
-From the backend directory:
-
-```bash
-python -m pytest -v
-```
-
-## Test Results
-
-12 automated tests covering:
-
-- API endpoints
-- Model loading
-- Successful predictions
-- Response validation
-- Invalid and missing inputs
-- Probability validation
-
-## Important Note
-
-This project is intended for educational
-and machine learning engineering purposes only.
-
-It is not intended for medical diagnosis.
+```text

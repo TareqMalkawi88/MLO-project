@@ -1,3 +1,5 @@
+
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
@@ -7,16 +9,24 @@ from app.schemas import PredictionRequest, PredictionResponse
 from app.predictor import predict
 
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Load the trained model when the API starts."""
+
+    logger.info("Loading ML model...")
+
     app.state.model = load_model()
-    print("ML model loaded successfully!")
+
+    logger.info("ML model loaded successfully!")
 
     yield
 
     app.state.model = None
-    print("API shutting down...")
+    logger.info("API shutting down...")
 
 
 app = FastAPI(
@@ -67,8 +77,10 @@ def make_prediction(
     try:
         return predict(model, data)
 
-    except Exception as exc:
+    except Exception:
+        logger.exception("Prediction failed")
+
         raise HTTPException(
             status_code=500,
             detail="Prediction failed",
-        ) from exc
+        )
