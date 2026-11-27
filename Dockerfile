@@ -15,7 +15,7 @@ COPY ml/artifacts/model.joblib /app/ml/artifacts/model.joblib
 
 RUN groupadd --system app && useradd --system --gid app --create-home app
 
-USER app
+USER 1000
 
 EXPOSE 8000
 
