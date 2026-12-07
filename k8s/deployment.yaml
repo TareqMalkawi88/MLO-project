@@ -23,8 +23,12 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
+          volumeMounts:
+          - name: tmp-dir
+            mountPath: /tmp
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             runAsNonRoot: true
             runAsUser: 1000
             capabilities:
@@ -51,3 +55,6 @@ spec:
             initialDelaySeconds: 20
             periodSeconds: 15
             failureThreshold: 3
+      volumes:
+      - name: tmp-dir
+        emptyDir: {}
