@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      PYTHONPATH: backend
+      PYTHONPATH: .:backend
 
     steps:
       - name: Checkout Repository
@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r backend/requirements.txt
           python -m pip install -r ml/requirements.txt
-          python -m pip install httpx2==2.16.2
+          
 
       - name: Run Pytest
         run: python -m pytest backend/tests -v
