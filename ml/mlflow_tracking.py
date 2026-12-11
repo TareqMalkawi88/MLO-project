@@ -67,21 +67,37 @@ def _run_tracked_training():
 
         mlflow.log_metrics(result["metrics"])
 
+        
         mlflow.sklearn.log_model(
             sk_model=result["model"],
             name="model",
         )
 
-        save_artifacts(result)
+        
+        if promotion["promoted"]:
+            save_artifacts(result)
 
-        mlflow.log_artifact("ml/artifacts/metrics.json")
-        mlflow.log_artifact("ml/artifacts/feature_schema.json")
-        mlflow.log_artifact("ml/artifacts/production_baseline.json")
+            mlflow.log_artifact("ml/artifacts/metrics.json")
+            mlflow.log_artifact("ml/artifacts/feature_schema.json")
+
+            print("New model promoted successfully!")
+
+        else:
+            print(
+                "Model rejected. "
+                "Previous production model is preserved."
+            )
+
+        
+        mlflow.log_artifact(
+            "ml/artifacts/production_baseline.json"
+        )
 
         print("\nMLflow run completed.")
         print(f"Run ID: {run.info.run_id}")
         print(f"Best model: {result['best_model']}")
         print(f"Test metrics: {result['metrics']}")
+        print(f"Promotion status: {promotion['status']}")
 
         return run.info.run_id
 
